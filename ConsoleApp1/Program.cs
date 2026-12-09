@@ -145,5 +145,15 @@ namespace Policlinic
                 Console.WriteLine($"Місяць {m.Month:D2} | Прийомів: {m.AppointmentCount} | Виручка: {m.TotalCost}");
             }
         }
+
+        static void task7(PoliclinicDBContext context)
+        {
+            var patients = context.Patients
+                .Where(p =>
+                    p.Appointments.Any(a => a.Doctor.Specialty == "терапевт") ||
+                    p.Appointments.Any(a => a.Doctor.Specialty == "хірург") ||
+                    p.Appointments.Any(a => a.Doctor.Specialty == "офтальмолог") ||
+                    )
+        }
     }
 }
