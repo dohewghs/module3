@@ -20,7 +20,9 @@ namespace Policlinic
             // string spec = "терапевт";
             // task1(context, spec);
 
-            task2(context);
+            //task2(context);
+
+            task3(context);
         }
 
         static void task1(PoliclinicDBContext context, string specialty)
@@ -63,6 +65,28 @@ namespace Policlinic
                 Console.WriteLine($"Patient {kv.Key} : {kv.Value} візитів");
             }
                 
+        }
+
+        static void task3(PoliclinicDBContext context)
+        {
+            var stats = context.Appointments
+                .GroupBy(a => new {a.DoctorId, a.Doctor.Name, a.Doctor.Specialty})
+                .Select(g => new
+                {
+                    g.Key.DoctorId,
+                    g.Key.Name,
+                    g.Key.Specialty,
+                    TotalCost = g.Sum(a => a.Cost),
+                    AvgCost = g.Average(a => a.Cost),
+                    MinCost = g.Min(a => a.Cost),
+                    MaxCost = g.Max(a => a.Cost)
+                })
+                .ToList();
+
+            foreach (var s in stats)
+            {
+                Console.WriteLine($"{s.Name} ({s.Specialty}): Сума={s.TotalCost}, Сер={s.AvgCost:F2}, Мін={s.MinCost}, Макс={s.MaxCost}");
+            }  
         }
     }
 }
