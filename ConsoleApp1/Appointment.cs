@@ -27,7 +27,7 @@ namespace Policlinic
 
         // NULL: вартість ще не визначена
         [Column("cost", TypeName = "numeric(8,2)")]
-        public decimal? Cost { get; set; }
+        public decimal Cost { get; set; }
 
         [ForeignKey(nameof(DoctorId))]
         public Doctor Doctor { get; set; } = null!;

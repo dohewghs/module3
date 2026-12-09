@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace Policlinic
 {
@@ -26,8 +27,10 @@ namespace Policlinic
 
             //task4(context);
             
-            task5(context);
-            task6(context);
+            //task5(context);
+            //task6(context);
+            //task7(context);
+            task8(context, 100);
         }
 
         static void task1(PoliclinicDBContext context, string specialty)
@@ -150,10 +153,49 @@ namespace Policlinic
         {
             var patients = context.Patients
                 .Where(p =>
-                    p.Appointments.Any(a => a.Doctor.Specialty == "терапевт") ||
-                    p.Appointments.Any(a => a.Doctor.Specialty == "хірург") ||
-                    p.Appointments.Any(a => a.Doctor.Specialty == "офтальмолог") ||
+                    p.Appointments.Any(a => a.Doctor.Specialty == "терапевт") &&
+                    p.Appointments.Any(a => a.Doctor.Specialty == "хірург") &&
+                    !p.Appointments.Any(a => a.Doctor.Specialty == "офтальмолог") 
                     )
+                .Select(p => new
+                {
+                    p.Id,
+                    p.Name
+                })
+                .ToList();
+
+            foreach (var p in patients)
+            {
+                Console.WriteLine($"{p.Id}: {p.Name}");
+            }
+        }
+
+        static void task8(PoliclinicDBContext context, decimal minPrice)
+        {
+            var expensiveVisits = context.Appointments
+                .AsNoTracking()
+                .Where(a => a.Cost > minPrice)
+                .OrderBy(a => a.AppointmentDate)
+                .Select(a => new
+                {
+                    a.AppointmentDate,
+                    PatientName = a.Patient.Name,
+                    DoctorName = a.Doctor.Name,
+                    a.Cost
+                })
+                .ToList();
+
+            // 2. Формуємо текстовий перелік через ';' та рахуємо суму в пам'яті
+            string visitsList = string.Join("; ", expensiveVisits.Select(v =>
+                $"{v.AppointmentDate:dd.MM.yyyy} ({v.PatientName} -> {v.DoctorName}: {v.Cost} грн)"));
+
+            decimal totalSum = expensiveVisits.Sum(v => v.Cost);
+
+            string result = expensiveVisits.Count > 0
+                ? $"{visitsList}; Загальна сума: {totalSum} грн"
+                : "Візитів дорожчих за вказану суму не знайдено.";
+
+            Console.WriteLine(result);
         }
     }
 }
