@@ -1,0 +1,14 @@
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/bin/Debug/net10.0/ConsoleApp1
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/bin/Debug/net10.0/ConsoleApp1.deps.json
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/bin/Debug/net10.0/ConsoleApp1.runtimeconfig.json
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/bin/Debug/net10.0/ConsoleApp1.dll
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/bin/Debug/net10.0/ConsoleApp1.pdb
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/obj/Debug/net10.0/ConsoleApp1.GeneratedMSBuildEditorConfig.editorconfig
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/obj/Debug/net10.0/ConsoleApp1.AssemblyInfoInputs.cache
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/obj/Debug/net10.0/ConsoleApp1.AssemblyInfo.cs
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/obj/Debug/net10.0/ConsoleApp1.csproj.CoreCompileInputs.cache
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/obj/Debug/net10.0/ConsoleApp1.dll
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/obj/Debug/net10.0/refint/ConsoleApp1.dll
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/obj/Debug/net10.0/ConsoleApp1.pdb
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/obj/Debug/net10.0/ConsoleApp1.genruntimeconfig.cache
+/Users/yuriishymkiv/studying/PZ2/module3/ConsoleApp1/obj/Debug/net10.0/ref/ConsoleApp1.dll
