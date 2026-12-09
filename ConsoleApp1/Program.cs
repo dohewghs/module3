@@ -22,7 +22,9 @@ namespace Policlinic
 
             //task2(context);
 
-            task3(context);
+            //task3(context);
+
+            task4(context);
         }
 
         static void task1(PoliclinicDBContext context, string specialty)
@@ -87,6 +89,20 @@ namespace Policlinic
             {
                 Console.WriteLine($"{s.Name} ({s.Specialty}): Сума={s.TotalCost}, Сер={s.AvgCost:F2}, Мін={s.MinCost}, Макс={s.MaxCost}");
             }  
+        }
+
+        static void task4(PoliclinicDBContext context)
+        {
+            var allPeople = context.Doctors
+                .Select(d => d.Name)
+                .Concat(context.Patients.Select(p => p.Name))
+                .OrderBy(name => name)
+                .ToList();
+
+            foreach (var fullName in allPeople)
+            {
+                Console.WriteLine(fullName);
+            }
         }
     }
 }
