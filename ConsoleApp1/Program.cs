@@ -24,7 +24,9 @@ namespace Policlinic
 
             //task3(context);
 
-            task4(context);
+            //task4(context);
+            
+            task5(context);
         }
 
         static void task1(PoliclinicDBContext context, string specialty)
@@ -102,6 +104,25 @@ namespace Policlinic
             foreach (var fullName in allPeople)
             {
                 Console.WriteLine(fullName);
+            }
+        }
+
+        static void task5(PoliclinicDBContext context)
+        {
+            var patientVisits = context.Appointments
+                .GroupBy(a => new { a.PatientId, a.Patient.Name })
+                .Select(g => new
+                {
+                    g.Key.PatientId,
+                    g.Key.Name,
+                    FirstVisit = g.Min(a => a.AppointmentDate),
+                    LastVisit = g.Max(a => a.AppointmentDate)
+                })
+                .ToList();
+
+            foreach (var p in patientVisits)
+            {
+                Console.WriteLine($"{p.Name} | Перший: {p.FirstVisit:dd.MM.yyyy} | Останній: {p.LastVisit:dd.MM.yyyy}");
             }
         }
     }
