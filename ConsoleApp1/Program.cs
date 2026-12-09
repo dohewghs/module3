@@ -27,6 +27,7 @@ namespace Policlinic
             //task4(context);
             
             task5(context);
+            task6(context);
         }
 
         static void task1(PoliclinicDBContext context, string specialty)
@@ -123,6 +124,25 @@ namespace Policlinic
             foreach (var p in patientVisits)
             {
                 Console.WriteLine($"{p.Name} | Перший: {p.FirstVisit:dd.MM.yyyy} | Останній: {p.LastVisit:dd.MM.yyyy}");
+            }
+        }
+
+        static void task6(PoliclinicDBContext context)
+        {
+            var monthlyStats = context.Appointments
+                .GroupBy(a => a.AppointmentDate.Month)
+                .Select(g => new
+                {
+                    Month = g.Key,
+                    AppointmentCount = g.Count(),
+                    TotalCost = g.Sum(a => a.Cost)
+                })
+                .OrderByDescending(x => x.TotalCost)
+                .ToList();
+
+            foreach (var m in monthlyStats)
+            {
+                Console.WriteLine($"Місяць {m.Month:D2} | Прийомів: {m.AppointmentCount} | Виручка: {m.TotalCost}");
             }
         }
     }
