@@ -25,7 +25,7 @@ namespace Policlinic
         {
             modelBuilder.Entity<Doctor>().ToTable("doctors");
             modelBuilder.Entity<Patient>().ToTable("patients");
-            modelBuilder.Entity<Appointment>().ToTable("appoinments");
+            modelBuilder.Entity<Appointment>().ToTable("appointments");
         }
     }
 }
